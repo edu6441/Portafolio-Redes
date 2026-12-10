@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Examen semestral de Redes Informáticas.">
+  <title>Semestral | Portafolio Redes Informáticas</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Principal">
+      <a href="index.html" class="brand"><span class="brand-icon">⌘</span> Redes Informáticas</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="proyecto.html">Proyecto</a></li>
+        <li><a href="laboratorios.html">Laboratorios</a></li>
+        <li><a href="parcial.html">Parcial</a></li>
+        <li><a href="semestral.html">Semestral</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="Cambiar tema">☀️</button>
+        <button class="icon-btn menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="breadcrumb">inicio / semestral</div>
+        <h1>Examen Semestral</h1>
+        <p>Evaluación integradora de todos los contenidos del curso: switching, VLANs, enrutamiento estático y dinámico, servicios de red y seguridad básica.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container content">
+        <aside class="toc">
+          <h4>Contenido</h4>
+          <ul>
+            <li><a href="#info">Información general</a></li>
+            <li><a href="#temas">Temas evaluados</a></li>
+            <li><a href="#escenario">Escenario</a></li>
+            <li><a href="#solucion">Solución</a></li>
+            <li><a href="#verificacion">Verificación</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#reflexion">Reflexión final</a></li>
+          </ul>
+        </aside>
+
+        <article class="doc">
+          <h2 id="info">Información general</h2>
+          <div class="grid grid-3" style="margin-bottom:1rem">
+            <div class="card stat"><strong>[Fecha]</strong><span>Fecha de aplicación</span></div>
+            <div class="card stat"><strong>[Práctico]</strong><span>Modalidad</span></div>
+            <div class="card stat"><strong>[--/100]</strong><span>Calificación</span></div>
+          </div>
+
+          <h2 id="temas">Temas evaluados</h2>
+          <div class="grid grid-3" style="margin-bottom:1rem">
+            <div class="card"><h3>🔀 Switching</h3><p>VLANs, troncales, VTP, STP e Inter-VLAN.</p></div>
+            <div class="card"><h3>🛣️ Enrutamiento</h3><p>Rutas estáticas, por defecto, RIPv2 y OSPF.</p></div>
+            <div class="card"><h3>🧩 Servicios</h3><p>DHCP, DNS, HTTP y NAT/PAT.</p></div>
+            <div class="card"><h3>🔒 Seguridad</h3><p>ACL estándar y extendidas, SSH, port-security.</p></div>
+            <div class="card"><h3>📡 Inalámbricas</h3><p>Configuración de AP / router inalámbrico, SSID y WPA2.</p></div>
+            <div class="card"><h3>🌐 IPv6</h3><p>Direccionamiento, SLAAC y enrutamiento básico.</p></div>
+          </div>
+
+          <h2 id="escenario">Escenario planteado</h2>
+          <p>[Describe el enunciado del examen semestral: requerimientos de la red, número de sedes, departamentos, servicios solicitados, restricciones, etc.]</p>
+          <figure>
+            <div class="placeholder">🖼️ Captura de la topología del semestral<br><code>assets/img/semestral-topologia.png</code></div>
+            <figcaption>Topología del examen semestral.</figcaption>
+          </figure>
+
+          <h2 id="solucion">Solución</h2>
+          <h3>1. Direccionamiento</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dispositivo</th><th>Interfaz</th><th>IP / Prefijo</th><th>Gateway</th><th>VLAN</th></tr></thead>
+              <tbody>
+                <tr><td>[R1]</td><td>[G0/0.10]</td><td>[ ]</td><td>N/A</td><td>[10]</td></tr>
+                <tr><td>[R2]</td><td>[S0/0/0]</td><td>[ ]</td><td>N/A</td><td>—</td></tr>
+                <tr><td>[PC1]</td><td>NIC</td><td>[ ]</td><td>[ ]</td><td>[10]</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Configuración de switches</h3>
+<pre><code>! [Pega aquí la configuración de tus switches]
+S1(config)# vlan 10
+S1(config-vlan)# name ADMIN
+S1(config)# interface fa0/1
+S1(config-if)# switchport port-security
+S1(config-if)# switchport port-security maximum 2</code></pre>
+
+          <h3>3. Configuración de routers</h3>
+<pre><code>! [Pega aquí la configuración de tus routers]
+R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# network 10.0.0.0 0.0.0.3 area 0</code></pre>
+
+          <h3>4. Listas de control de acceso</h3>
+<pre><code>! [Ejemplo: bloquear acceso de la VLAN 20 al servidor web]
+R1(config)# access-list 110 deny tcp 192.168.20.0 0.0.0.255 host 192.168.30.10 eq 80
+R1(config)# access-list 110 permit ip any any
+R1(config)# interface g0/0.20
+R1(config-subif)# ip access-group 110 in</code></pre>
+
+          <h2 id="verificacion">Verificación</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Requerimiento</th><th>Comando de verificación</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>VLANs creadas y asignadas</td><td><code>show vlan brief</code></td><td>[✔]</td></tr>
+                <tr><td>Vecinos OSPF establecidos</td><td><code>show ip ospf neighbor</code></td><td>[✔]</td></tr>
+                <tr><td>Hosts reciben IP por DHCP</td><td><code>show ip dhcp binding</code></td><td>[✔]</td></tr>
+                <tr><td>ACL aplicada correctamente</td><td><code>show access-lists</code></td><td>[✔]</td></tr>
+                <tr><td>Conectividad extremo a extremo</td><td><code>ping / tracert</code></td><td>[✔]</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure>
+            <div class="placeholder">🖼️ Capturas de verificación<br><code>assets/img/semestral-pruebas.png</code></div>
+          </figure>
+
+          <h2 id="resultados">Resultados</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Criterio</th><th>Puntaje obtenido</th><th>Puntaje máximo</th></tr></thead>
+              <tbody>
+                <tr><td>Direccionamiento</td><td>[ ]</td><td>[ ]</td></tr>
+                <tr><td>Configuración</td><td>[ ]</td><td>[ ]</td></tr>
+                <tr><td>Servicios y seguridad</td><td>[ ]</td><td>[ ]</td></tr>
+                <tr><td>Verificación</td><td>[ ]</td><td>[ ]</td></tr>
+                <tr><th>Total</th><th>[ ]</th><th>[100]</th></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <a href="assets/docs/semestral.pdf" class="btn btn-ghost" target="_blank" rel="noopener">📄 Ver examen (PDF)</a>
+            <a href="assets/docs/semestral.pkt" class="btn btn-ghost" download>⬇ Archivo .pkt</a>
+          </div>
+
+          <h2 id="reflexion">Reflexión final del curso</h2>
+          <div class="timeline" style="margin-bottom:1rem">
+            <div class="timeline-item"><h4>Inicio del semestre</h4><p>[Qué conocimientos tenías al empezar.]</p></div>
+            <div class="timeline-item"><h4>Parcial</h4><p>[Qué aprendiste hasta el parcial.]</p></div>
+            <div class="timeline-item"><h4>Proyecto y laboratorios</h4><p>[Qué habilidades prácticas desarrollaste.]</p></div>
+            <div class="timeline-item"><h4>Semestral</h4><p>[Cómo integraste todo lo aprendido.]</p></div>
+          </div>
+          <p>[Escribe una reflexión general sobre la materia: aprendizajes más importantes, aplicación en tu carrera y aspectos a mejorar.]</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span>© <span data-year></span> [Tu Nombre] · Portafolio de Redes Informáticas</span>
+      <a href="index.html">← Volver al inicio</a>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" aria-label="Volver arriba">↑</button>
+  <script src="js/main.js"></script>
+</body>
+</html>

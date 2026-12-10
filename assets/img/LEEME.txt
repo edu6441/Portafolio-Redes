@@ -1,0 +1,2 @@
+Coloca aquí tus imágenes. Reemplaza avatar.svg por tu foto (por ejemplo foto.jpg)
+y actualiza la ruta en index.html.
