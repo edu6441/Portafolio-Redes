@@ -7,6 +7,9 @@ Requiere PyMuPDF:  pip install pymupdf
 
 Cómo se leen las carpetas
 -------------------------
+* Temas:
+    - Una subcarpeta por módulo (ej. Contenido/Temas/MODULO I/) con sus PDF.
+      Se aceptan números romanos o arábigos en el nombre de la carpeta.
 * Proyectos, Laboratorios y Semestral:
     - Cada subcarpeta es una asignación (ej. Contenido/Laboratorios/Lab4/).
     - Los archivos sueltos en la carpeta de la sección también cuentan
@@ -41,6 +44,7 @@ SALIDA = RAIZ / "js" / "documentos.js"
 
 SECCIONES = {
     # clave: (carpeta, etiqueta en singular)
+    "temas": ("Temas", "Módulo"),
     "proyectos": ("Proyectos", "Proyecto"),
     "laboratorios": ("Laboratorios", "Laboratorio"),
     "parciales": ("Parciales", "Parcial"),
@@ -63,9 +67,42 @@ def slug(texto: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") or "doc"
 
 
+ROMANOS = {"I": 1, "V": 5, "X": 10, "L": 50}
+
+
+def romano(texto: str) -> str:
+    """Número romano al final del nombre (ej. 'MODULO III' -> 'III')."""
+    m = re.search(r"\b([IVXL]+)\s*$", texto.upper())
+    return m.group(1) if m else ""
+
+
+def valor_romano(r: str) -> int:
+    total = 0
+    for i, c in enumerate(r):
+        v = ROMANOS[c]
+        total += -v if i + 1 < len(r) and ROMANOS[r[i + 1]] > v else v
+    return total
+
+
 def numero(texto: str) -> str:
     m = re.search(r"\d+", texto)
-    return m.group(0) if m else ""
+    if m:
+        return m.group(0)
+    r = romano(texto)
+    return str(valor_romano(r)) if r else ""
+
+
+def nombre_visible(f: Path) -> str:
+    """Nombre corto y legible de un archivo para las pestañas del visor."""
+    t = titulo_desde_archivo(f)
+    t = re.sub(r"^(m[oó]dulo|modulo)\s*[0-9IVX]*\s*[_\-:]?\s*", "", t, flags=re.I)
+    t = t.strip(" _-") or f.stem
+    if t.isupper():
+        t = t.capitalize()
+    # Respeta nombres propios y siglas comunes
+    for palabra in ("Cisco", "Packet", "Tracer", "IP", "IPv4", "IPv6", "VLAN", "TCP", "UDP", "OSI", "LAN", "WAN", "NAT", "DHCP", "DNS"):
+        t = re.sub(rf"\b{palabra}\b", palabra, t, flags=re.I)
+    return t
 
 
 def ruta(f: Path) -> str:
@@ -120,6 +157,7 @@ def crear_item(clave, id_, etiqueta, titulo, fecha, archivos, autor=""):
         "archivos": [
             {
                 "nombre": f.name,
+                "titulo": nombre_visible(f),
                 "tipo": f.suffix.lstrip(".").upper(),
                 "ruta": ruta(f),
                 "tamano": f.stat().st_size,
@@ -145,7 +183,7 @@ def seccion_normal(clave, carpeta, etiqueta):
             continue
         titulo, fecha = leer_titulo(sub)
         pdf = next((f for f in archivos if f.suffix.lower() == ".pdf"), archivos[0])
-        n = numero(sub.name)
+        n = romano(sub.name) if clave == "temas" and romano(sub.name) else numero(sub.name)
         items.append(crear_item(
             clave, slug(sub.name),
             f"{etiqueta} {n}".strip() if clave != "semestral" else etiqueta,

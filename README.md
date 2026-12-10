@@ -11,6 +11,7 @@ Portafolio del **Grupo 2IL141** · Docente: Dra. Yarisol Castillo
 | Página | Carpeta de documentos |
 |---|---|
 | `index.html` (Inicio) | — |
+| `temas.html` | `Contenido/Temas/` |
 | `proyectos.html` | `Contenido/Proyectos/` |
 | `laboratorios.html` | `Contenido/Laboratorios/` |
 | `parciales.html` | `Contenido/Parciales/` |
@@ -25,6 +26,7 @@ Cada página muestra las asignaciones como tarjetas (estilo noticias). Al hacer 
 ## Agregar un documento
 
 1. Pon los archivos en la sección que corresponda:
+   - **Temas:** una subcarpeta por módulo, ej. `Contenido/Temas/MODULO IV/`, con sus PDF.
    - **Proyectos / Laboratorios:** una subcarpeta por asignación, ej. `Contenido/Laboratorios/Lab7/`.
    - **Parciales:** en la carpeta de cada integrante (`Contenido/Parciales/Ana/`, `Eduardo/`, `Edwin/`). Cada PDF es un parcial; el número se toma del nombre del archivo.
    - **Semestral:** directamente en `Contenido/Semestral/`.

@@ -46,11 +46,12 @@
   // Contadores en la página de inicio
   document.querySelectorAll("[data-count]").forEach((el) => {
     const n = (DOCS[el.dataset.count] || []).length;
-    el.textContent = n === 1 ? "1 asignación" : `${n} asignaciones`;
+    const [uno, varios] = el.dataset.count === "temas" ? ["módulo", "módulos"] : ["asignación", "asignaciones"];
+    el.textContent = `${n} ${n === 1 ? uno : varios}`;
   });
 
   const INTEGRANTES = ["Ana Guerra", "Eduardo Samudio", "Edwin Santos"];
-  const SECCIONES = { proyectos: "Proyectos", laboratorios: "Laboratorios", parciales: "Parciales", semestral: "Semestral" };
+  const SECCIONES = { temas: "Temas", proyectos: "Proyectos", laboratorios: "Laboratorios", parciales: "Parciales", semestral: "Semestral" };
   const enlace = (s, d) => `asignacion.html?s=${encodeURIComponent(s)}&id=${encodeURIComponent(d.id)}`;
 
   const tarjeta = (s, d, featured) => {
@@ -125,6 +126,7 @@
       const LIMITE_OFFICE = 10 * 1048576; // límite del visor de Microsoft
       const publicado = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
       const visibles = d.archivos.filter((f) => f.tipo === "PDF" || OFFICE.includes(f.tipo)).sort((a, b) => (b.tipo === "PDF") - (a.tipo === "PDF"));
+      const porNombre = new Set(visibles.map((f) => f.tipo)).size < visibles.length;
       const absoluta = (f) => new URL(url(f.ruta), location.href).href;
 
       const visor = (f) => {
@@ -152,10 +154,10 @@
       detalle.innerHTML = `
         <div class="page-header">
           <div class="container">
-            <div class="breadcrumb"><a href="index.html">inicio</a> / <a href="${s}.html">${esc(SECCIONES[s].toLowerCase())}</a> / ${esc(d.etiqueta.toLowerCase())}</div>
+            <div class="breadcrumb"><a href="index.html">inicio</a> / <a href="${s}.html">${esc(SECCIONES[s].toLowerCase())}</a> / ${esc(d.etiqueta)}</div>
             <span class="doc-badge static">${esc(d.etiqueta)}</span>
             <h1>${esc(d.titulo)}</h1>
-            <p>${[d.fecha && `📅 ${esc(d.fecha)}`, `👥 ${esc(d.autor || INTEGRANTES.join(", "))}`].filter(Boolean).join(" &nbsp;·&nbsp; ")}</p>
+            <p>${[d.fecha && `📅 ${esc(d.fecha)}`, s === "temas" ? "👩‍🏫 Ing. Yarisol Castillo" : `👥 ${esc(d.autor || INTEGRANTES.join(", "))}`].filter(Boolean).join(" &nbsp;·&nbsp; ")}</p>
           </div>
         </div>
 
@@ -164,7 +166,7 @@
             <div>
               ${visibles.length ? `
                 ${visibles.length > 1 ? `<div class="tabs" role="tablist">
-                  ${visibles.map((f, i) => `<button class="tab${i === 0 ? " active" : ""}" data-i="${i}" role="tab">${icono[f.tipo] || "📄"} ${esc(f.tipo)}</button>`).join("")}
+                  ${visibles.map((f, i) => `<button class="tab${i === 0 ? " active" : ""}" data-i="${i}" role="tab" title="${esc(f.nombre)}">${icono[f.tipo] || "📄"} ${esc(porNombre ? f.titulo || f.nombre : f.tipo)}</button>`).join("")}
                 </div>` : ""}
                 <div class="viewer">${visor(visibles[0])}</div>
                 <p class="viewer-help">¿No se ve bien? <a id="abrir" href="${url(visibles[0].ruta)}" target="_blank" rel="noopener">Abrir en una pestaña nueva</a></p>

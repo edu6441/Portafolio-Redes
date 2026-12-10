@@ -1,0 +1,3 @@
+Una subcarpeta por modulo (ej. MODULO IV) con sus PDF.
+Opcional: titulo.txt con el nombre del modulo.
+Luego ejecuta: python herramientas/actualizar_portafolio.py
