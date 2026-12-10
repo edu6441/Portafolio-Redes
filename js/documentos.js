@@ -190,6 +190,102 @@ window.DOCUMENTOS = {
           "tamano": 516766
         }
       ]
+    },
+    {
+      "id": "eduardo-parcial-1",
+      "etiqueta": "Parcial 1",
+      "titulo": "Parcial 1 — Eduardo Samudio",
+      "fecha": "",
+      "autor": "Eduardo Samudio",
+      "portada": "assets/portadas/parciales-eduardo-parcial-1.jpg",
+      "archivos": [
+        {
+          "nombre": "Parcial 1 - Eduardo Samudio.pdf",
+          "tipo": "PDF",
+          "ruta": "Contenido/Parciales/Eduardo/Parcial 1 - Eduardo Samudio.pdf",
+          "tamano": 2418522
+        }
+      ]
+    },
+    {
+      "id": "eduardo-parcial-2",
+      "etiqueta": "Parcial 2",
+      "titulo": "Parcial 2 — Eduardo Samudio",
+      "fecha": "",
+      "autor": "Eduardo Samudio",
+      "portada": "assets/portadas/parciales-eduardo-parcial-2.jpg",
+      "archivos": [
+        {
+          "nombre": "Parcial 2 - Eduardo Samudio.pdf",
+          "tipo": "PDF",
+          "ruta": "Contenido/Parciales/Eduardo/Parcial 2 - Eduardo Samudio.pdf",
+          "tamano": 2582046
+        }
+      ]
+    },
+    {
+      "id": "eduardo-parcial-3",
+      "etiqueta": "Parcial 3",
+      "titulo": "Parcial 3 — Eduardo Samudio",
+      "fecha": "",
+      "autor": "Eduardo Samudio",
+      "portada": "assets/portadas/parciales-eduardo-parcial-3.jpg",
+      "archivos": [
+        {
+          "nombre": "Parcial 3 - Eduardo Samudio.pdf",
+          "tipo": "PDF",
+          "ruta": "Contenido/Parciales/Eduardo/Parcial 3 - Eduardo Samudio.pdf",
+          "tamano": 2654571
+        }
+      ]
+    },
+    {
+      "id": "edwin-parcial-1",
+      "etiqueta": "Parcial 1",
+      "titulo": "Parcial 1 — Edwin Santos",
+      "fecha": "",
+      "autor": "Edwin Santos",
+      "portada": "assets/portadas/parciales-edwin-parcial-1.jpg",
+      "archivos": [
+        {
+          "nombre": "Parcial 1 - Edwin Santos.pdf",
+          "tipo": "PDF",
+          "ruta": "Contenido/Parciales/Edwin/Parcial 1 - Edwin Santos.pdf",
+          "tamano": 1489936
+        }
+      ]
+    },
+    {
+      "id": "edwin-parcial-2",
+      "etiqueta": "Parcial 2",
+      "titulo": "Parcial 2 — Edwin Santos",
+      "fecha": "",
+      "autor": "Edwin Santos",
+      "portada": "assets/portadas/parciales-edwin-parcial-2.jpg",
+      "archivos": [
+        {
+          "nombre": "Parcial 2 - Edwin Santos.pdf",
+          "tipo": "PDF",
+          "ruta": "Contenido/Parciales/Edwin/Parcial 2 - Edwin Santos.pdf",
+          "tamano": 1388415
+        }
+      ]
+    },
+    {
+      "id": "edwin-parcial-3",
+      "etiqueta": "Parcial 3",
+      "titulo": "Parcial 3 — Edwin Santos",
+      "fecha": "",
+      "autor": "Edwin Santos",
+      "portada": "assets/portadas/parciales-edwin-parcial-3.jpg",
+      "archivos": [
+        {
+          "nombre": "Parcial 3 - Edwin Santos.pdf",
+          "tipo": "PDF",
+          "ruta": "Contenido/Parciales/Edwin/Parcial 3 - Edwin Santos.pdf",
+          "tamano": 641720
+        }
+      ]
     }
   ],
   "semestral": [
