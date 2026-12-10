@@ -16,17 +16,24 @@ Portafolio del **Grupo 2IL141** · Docente: Dra. Yarisol Castillo
 | `parciales.html` | `Contenido/Parciales/` |
 | `semestral.html` | `Contenido/Semestral/` |
 
-Cada página muestra los documentos como tarjetas (estilo noticias) con la portada del PDF, el nombre y los archivos para ver o descargar.
+Cada página muestra las asignaciones como tarjetas (estilo noticias). Al hacer clic se abre `asignacion.html`, la página de esa asignación, donde:
+
+- Los **PDF** se ven dentro de la página.
+- Los **PowerPoint y Word** se ven con el visor en línea de Microsoft (solo en el sitio publicado y si el archivo pesa menos de 10 MB).
+- Todos los archivos (incluidos los `.pkt`) se pueden descargar.
 
 ## Agregar un documento
 
-1. Crea una subcarpeta en la sección que corresponda, por ejemplo `Contenido/Parciales/Parcial1/`, y pon ahí el PDF y los archivos extra (`.docx`, `.pkt`, `.pptx`…).
+1. Pon los archivos en la sección que corresponda:
+   - **Proyectos / Laboratorios:** una subcarpeta por asignación, ej. `Contenido/Laboratorios/Lab7/`.
+   - **Parciales:** en la carpeta de cada integrante (`Contenido/Parciales/Ana/`, `Eduardo/`, `Edwin/`). Cada PDF es un parcial; el número se toma del nombre del archivo.
+   - **Semestral:** directamente en `Contenido/Semestral/`.
 2. Opcional: crea `titulo.txt` en esa carpeta. En la línea 1 va el título de la tarjeta y en la línea 2 la fecha.
 3. Ejecuta en la carpeta del repositorio:
    ```
    python herramientas/actualizar_portafolio.py
    ```
-   Esto genera `portada.jpg` (primera página del PDF) y actualiza `js/documentos.js`. Requiere `pip install pymupdf`.
+   Esto genera las portadas en `assets/portadas/` (primera página de cada PDF) y actualiza `js/documentos.js`. Requiere `pip install pymupdf`.
 4. Haz commit y push con GitHub Desktop.
 
 ## Publicar con GitHub Pages

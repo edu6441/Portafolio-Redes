@@ -1,0 +1,2 @@
+Medios de transmisión guiados: par trenzado (UTP/STP)
+
