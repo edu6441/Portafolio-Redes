@@ -1,2 +1,0 @@
-Coloca aquí tus documentos (PDF, archivos .pkt de Packet Tracer, capturas, etc.).
-Ejemplo de enlace desde una página:  <a href="assets/docs/lab01.pdf">Descargar PDF</a>

@@ -1,0 +1,2 @@
+Crea aqui una subcarpeta por documento (ej. Proyectos1) con el PDF y archivos extra.
+Luego ejecuta: python herramientas/actualizar_portafolio.py

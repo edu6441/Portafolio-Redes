@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Laboratorios de la materia Redes Informáticas.">
+  <meta name="description" content="Portafolio de Redes Informáticas – Grupo 2IL141: Eduardo Samudio, Edwin Santos y Ana Guerra.">
   <title>Laboratorios | Portafolio Redes Informáticas</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -15,9 +15,9 @@
       <a href="index.html" class="brand"><span class="brand-icon">⌘</span> Redes Informáticas</a>
       <ul class="nav-links">
         <li><a href="index.html">Inicio</a></li>
-        <li><a href="proyecto.html">Proyecto</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
         <li><a href="laboratorios.html">Laboratorios</a></li>
-        <li><a href="parcial.html">Parcial</a></li>
+        <li><a href="parciales.html">Parciales</a></li>
         <li><a href="semestral.html">Semestral</a></li>
       </ul>
       <div class="nav-actions">
@@ -32,211 +32,24 @@
       <div class="container">
         <div class="breadcrumb">inicio / laboratorios</div>
         <h1>Laboratorios</h1>
-        <p>Prácticas desarrolladas durante el semestre. Cada laboratorio incluye objetivo, topología, procedimiento, comandos utilizados, evidencias y conclusiones.</p>
+        <p>Laboratorios realizados durante el semestre.</p>
       </div>
     </div>
-
     <section>
       <div class="container">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; align-items:center;">
-          <div class="filters">
-            <button class="filter-btn active" data-filter="all">Todos</button>
-            <button class="filter-btn" data-filter="fundamentos">Fundamentos</button>
-            <button class="filter-btn" data-filter="switching">Switching</button>
-            <button class="filter-btn" data-filter="routing">Enrutamiento</button>
-            <button class="filter-btn" data-filter="servicios">Servicios</button>
-          </div>
-          <button class="btn btn-ghost" data-expand-all style="margin-bottom:1.5rem">Expandir todos</button>
-        </div>
-
-        <!-- ================= LAB 01 ================= -->
-        <!-- Para agregar un laboratorio nuevo, copia un bloque <details> completo y cambia los datos -->
-        <details class="lab" data-category="fundamentos">
-          <summary>
-            <span class="lab-num">LAB 01</span>
-            <span>Cableado y modelo OSI <span class="lab-meta">· [Fecha]</span></span>
-          </summary>
-          <div class="lab-body doc">
-            <span class="badge badge-done">Completado</span>
-            <h3>Objetivo</h3>
-            <p>[Identificar los tipos de cable (directo, cruzado, consola) según las normas T568A/T568B y relacionar cada dispositivo con su capa del modelo OSI.]</p>
-            <h3>Materiales / Herramientas</h3>
-            <ul><li>[Cable UTP Cat 5e/6, conectores RJ-45, ponchadora, tester]</li><li>Cisco Packet Tracer</li></ul>
-            <h3>Procedimiento</h3>
-            <ol><li>[Paso 1]</li><li>[Paso 2]</li><li>[Paso 3]</li></ol>
-            <h3>Evidencias</h3>
-            <div class="placeholder">🖼️ <code>assets/img/lab01.png</code></div>
-            <h3>Conclusiones</h3>
-            <p>[Escribe tus conclusiones.]</p>
-            <a href="assets/docs/lab01.pdf" class="btn btn-ghost" target="_blank" rel="noopener">📄 Ver informe</a>
-          </div>
-        </details>
-
-        <!-- ================= LAB 02 ================= -->
-        <details class="lab" data-category="fundamentos">
-          <summary>
-            <span class="lab-num">LAB 02</span>
-            <span>Direccionamiento IPv4 y subnetting <span class="lab-meta">· [Fecha]</span></span>
-          </summary>
-          <div class="lab-body doc">
-            <span class="badge badge-done">Completado</span>
-            <h3>Objetivo</h3>
-            <p>[Dividir una red en subredes con FLSM y VLSM, y asignar direcciones a los dispositivos de una topología.]</p>
-            <h3>Tabla de subredes</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Subred</th><th>Hosts req.</th><th>Dirección de red</th><th>Prefijo</th><th>Rango útil</th><th>Broadcast</th></tr></thead>
-                <tbody>
-                  <tr><td>A</td><td>[60]</td><td>[192.168.1.0]</td><td>/26</td><td>[.1 – .62]</td><td>[.63]</td></tr>
-                  <tr><td>B</td><td>[25]</td><td>[192.168.1.64]</td><td>/27</td><td>[.65 – .94]</td><td>[.95]</td></tr>
-                  <tr><td>Enlace</td><td>2</td><td>[192.168.1.96]</td><td>/30</td><td>[.97 – .98]</td><td>[.99]</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h3>Evidencias</h3>
-            <div class="placeholder">🖼️ <code>assets/img/lab02.png</code></div>
-            <h3>Conclusiones</h3>
-            <p>[Escribe tus conclusiones.]</p>
-          </div>
-        </details>
-
-        <!-- ================= LAB 03 ================= -->
-        <details class="lab" data-category="switching">
-          <summary>
-            <span class="lab-num">LAB 03</span>
-            <span>Configuración básica de switch y router <span class="lab-meta">· [Fecha]</span></span>
-          </summary>
-          <div class="lab-body doc">
-            <span class="badge badge-done">Completado</span>
-            <h3>Objetivo</h3>
-            <p>[Aplicar la configuración inicial: nombre, contraseñas, banner, acceso SSH y direccionamiento de interfaces.]</p>
-            <h3>Comandos utilizados</h3>
-<pre><code>Switch> enable
-Switch# configure terminal
-Switch(config)# hostname S1
-S1(config)# enable secret class
-S1(config)# line console 0
-S1(config-line)# password cisco
-S1(config-line)# login
-S1(config)# banner motd #Acceso solo autorizado#
-S1(config)# service password-encryption
-S1# copy running-config startup-config</code></pre>
-            <h3>Evidencias</h3>
-            <div class="placeholder">🖼️ <code>assets/img/lab03.png</code></div>
-            <h3>Conclusiones</h3>
-            <p>[Escribe tus conclusiones.]</p>
-          </div>
-        </details>
-
-        <!-- ================= LAB 04 ================= -->
-        <details class="lab" data-category="switching">
-          <summary>
-            <span class="lab-num">LAB 04</span>
-            <span>VLANs, troncales e Inter-VLAN <span class="lab-meta">· [Fecha]</span></span>
-          </summary>
-          <div class="lab-body doc">
-            <span class="badge badge-done">Completado</span>
-            <h3>Objetivo</h3>
-            <p>[Crear VLANs, asignar puertos, configurar enlaces troncales 802.1Q y habilitar el enrutamiento entre VLANs.]</p>
-            <h3>Comandos utilizados</h3>
-<pre><code>S1(config)# vlan 10
-S1(config-vlan)# name ESTUDIANTES
-S1(config)# interface fa0/2
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 10
-S1(config)# interface g0/1
-S1(config-if)# switchport mode trunk
-S1# show vlan brief</code></pre>
-            <h3>Evidencias</h3>
-            <div class="placeholder">🖼️ <code>assets/img/lab04.png</code></div>
-            <h3>Conclusiones</h3>
-            <p>[Escribe tus conclusiones.]</p>
-          </div>
-        </details>
-
-        <!-- ================= LAB 05 ================= -->
-        <details class="lab" data-category="routing">
-          <summary>
-            <span class="lab-num">LAB 05</span>
-            <span>Enrutamiento estático y dinámico (RIP / OSPF) <span class="lab-meta">· [Fecha]</span></span>
-          </summary>
-          <div class="lab-body doc">
-            <span class="badge badge-done">Completado</span>
-            <h3>Objetivo</h3>
-            <p>[Configurar rutas estáticas y protocolos de enrutamiento dinámico, comparando su funcionamiento.]</p>
-            <h3>Comandos utilizados</h3>
-<pre><code>R1(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
-R1(config)# router ospf 1
-R1(config-router)# network 192.168.1.0 0.0.0.255 area 0
-R1(config-router)# network 10.0.0.0 0.0.0.3 area 0
-R1# show ip route
-R1# show ip ospf neighbor</code></pre>
-            <h3>Evidencias</h3>
-            <div class="placeholder">🖼️ <code>assets/img/lab05.png</code></div>
-            <h3>Conclusiones</h3>
-            <p>[Escribe tus conclusiones.]</p>
-          </div>
-        </details>
-
-        <!-- ================= LAB 06 ================= -->
-        <details class="lab" data-category="servicios">
-          <summary>
-            <span class="lab-num">LAB 06</span>
-            <span>Servicios de red: DHCP, DNS y NAT <span class="lab-meta">· [Fecha]</span></span>
-          </summary>
-          <div class="lab-body doc">
-            <span class="badge badge-progress">En progreso</span>
-            <h3>Objetivo</h3>
-            <p>[Configurar un servidor DHCP en el router, un servidor DNS/HTTP y traducción de direcciones con NAT/PAT.]</p>
-            <h3>Comandos utilizados</h3>
-<pre><code>R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
-R1(config)# ip dhcp pool LAN
-R1(dhcp-config)# network 192.168.1.0 255.255.255.0
-R1(dhcp-config)# default-router 192.168.1.1
-R1(dhcp-config)# dns-server 192.168.1.5
-R1# show ip dhcp binding</code></pre>
-            <h3>Evidencias</h3>
-            <div class="placeholder">🖼️ <code>assets/img/lab06.png</code></div>
-            <h3>Conclusiones</h3>
-            <p>[Escribe tus conclusiones.]</p>
-          </div>
-        </details>
-
-        <!-- ================= LAB 07 ================= -->
-        <details class="lab" data-category="servicios">
-          <summary>
-            <span class="lab-num">LAB 07</span>
-            <span>Análisis de tráfico con Wireshark <span class="lab-meta">· [Fecha]</span></span>
-          </summary>
-          <div class="lab-body doc">
-            <span class="badge badge-progress">En progreso</span>
-            <h3>Objetivo</h3>
-            <p>[Capturar y analizar paquetes ARP, ICMP, DNS, TCP (three-way handshake) y HTTP identificando los encabezados de cada capa.]</p>
-            <h3>Filtros utilizados</h3>
-<pre><code>arp
-icmp
-dns
-tcp.flags.syn == 1
-http.request</code></pre>
-            <h3>Evidencias</h3>
-            <div class="placeholder">🖼️ <code>assets/img/lab07.png</code></div>
-            <h3>Conclusiones</h3>
-            <p>[Escribe tus conclusiones.]</p>
-          </div>
-        </details>
-
+        <div class="doc-grid" data-section="laboratorios"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <span>© <span data-year></span> [Tu Nombre] · Portafolio de Redes Informáticas</span>
-      <a href="index.html">← Volver al inicio</a>
+      <span>© <span data-year></span> Eduardo Samudio · Edwin Santos · Ana Guerra</span>
+      <span>Redes Informáticas · Grupo 2IL141</span>
     </div>
   </footer>
 
-  <button class="icon-btn to-top" aria-label="Volver arriba">↑</button>
+  <script src="js/documentos.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
